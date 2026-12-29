@@ -6,20 +6,42 @@
 <title>에덴부족 올인원 통합 계산기</title>
 <style>
 :root {
-  --bg-page: #f1f5f9;
+  --bg-page: #f4f4f5;
   --bg-card: #ffffff;
-  --border-light: #e2e8f0;
-  --text-main: #0f172a;
-  --text-sub: #64748b;
-  --primary: #2563eb;
-  --primary-soft: #eff6ff;
-  --primary-border: #bfdbfe;
-  --teal: #0d9488;
-  --teal-soft: #f0fdfa;
-  --teal-border: #99f6e4;
-  --amber: #d97706;
-  --amber-soft: #fffbeb;
-  --amber-border: #fde68a;
+  --bg-sec: #fafafa;
+  --bg-tab: #e4e4e7;
+  --bg-tab-act: #ffffff;
+  --bg-input: #ffffff;
+  --bg-res: #f4f4f5;
+  --bg-subcard: #ffffff;
+  --border: #e4e4e7;
+  --border-in: #d4d4d8;
+  --text-main: #18181b;
+  --text-sub: #71717a;
+  --accent: #18181b;
+  --accent-text: #ffffff;
+  --danger: #dc2626;
+  --th-bg: #e4e4e7;
+  --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
+}
+body.dark {
+  --bg-page: #09090b;
+  --bg-card: #18181b;
+  --bg-sec: #222226;
+  --bg-tab: #121215;
+  --bg-tab-act: #27272a;
+  --bg-input: #141417;
+  --bg-res: #27272a;
+  --bg-subcard: #18181b;
+  --border: #2e2e33;
+  --border-in: #3f3f46;
+  --text-main: #f4f4f5;
+  --text-sub: #a1a1aa;
+  --accent: #fafafa;
+  --accent-text: #09090b;
+  --danger: #f87171;
+  --th-bg: #323238;
+  --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
 }
 body {
   font-family: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -29,21 +51,38 @@ body {
   display: flex;
   justify-content: center;
   margin: 0;
+  transition: background 0.2s, color 0.2s;
 }
 .box {
   background: var(--bg-card);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 20px;
   width: 100%;
   max-width: 480px;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--shadow);
   box-sizing: border-box;
+  position: relative;
 }
+.theme-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--bg-sec);
+  color: var(--text-main);
+  border: 1px solid var(--border-in);
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.theme-btn:hover { opacity: 0.85; }
 h2 {
   text-align: center;
   color: var(--text-main);
-  margin: 0 0 14px;
+  margin: 4px 0 14px;
   font-size: 19px;
   font-weight: 800;
   letter-spacing: -0.3px;
@@ -58,8 +97,8 @@ h2 {
 }
 .tabs {
   display: flex;
-  gap: 6px;
-  background: #f1f5f9;
+  gap: 5px;
+  background: var(--bg-tab);
   padding: 5px;
   border-radius: 12px;
   margin-bottom: 16px;
@@ -77,34 +116,33 @@ h2 {
   transition: all 0.15s ease;
 }
 .tab-btn:hover { color: var(--text-main); }
-.tab-btn.active-evd { background: #ffffff; color: var(--primary); box-shadow: 0 2px 6px rgba(37, 99, 235, 0.12); }
-.tab-btn.active-spd { background: #ffffff; color: var(--teal); box-shadow: 0 2px 6px rgba(13, 148, 136, 0.12); }
-.tab-btn.active-dmg { background: #ffffff; color: var(--amber); box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12); }
+.tab-btn.active {
+  background: var(--bg-tab-act);
+  color: var(--text-main);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}
 .tab-content { display: none; }
 .tab-content.active { display: block; }
 .section {
-  background: #f8fafc;
-  border: 1px solid var(--border-light);
+  background: var(--bg-sec);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 13px;
   margin-bottom: 10px;
 }
 .sec-title {
   font-weight: 700;
-  color: #334155;
+  color: var(--text-main);
   margin-bottom: 9px;
   font-size: 13.5px;
 }
-.evd-theme .sec-title { color: #1d4ed8; }
-.spd-theme .sec-title { color: #0f766e; }
-.dmg-theme .sec-title { color: #b45309; }
 .row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
   font-size: 13px;
-  color: #334155;
+  color: var(--text-main);
   gap: 6px;
 }
 .row:last-child { margin-bottom: 0; }
@@ -112,16 +150,15 @@ h2 {
 .num-in {
   width: 66px;
   padding: 5px 7px;
-  border: 1px solid #cbd5e1;
-  background: #ffffff;
+  border: 1px solid var(--border-in);
+  background: var(--bg-input);
   border-radius: 7px;
   text-align: right;
   font-size: 13px;
   font-weight: 600;
   color: var(--text-main);
-  transition: border-color 0.15s;
 }
-.num-in:focus { outline: none; border-color: var(--primary); }
+.num-in:focus { outline: none; border-color: var(--text-main); }
 .e-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -129,18 +166,19 @@ h2 {
   text-align: center;
   font-size: 12px;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-sub);
   margin-top: 8px;
 }
 .e-grid .num-in { width: 82%; text-align: center; margin-top: 3px; }
 .res-box {
+  background: var(--bg-res);
+  border: 1px solid var(--border-in);
   border-radius: 12px;
   padding: 15px;
   margin-top: 12px;
+  color: var(--text-main);
 }
-.res-evd { background: var(--primary-soft); border: 1px solid var(--primary-border); color: #1e3a8a; }
-.res-spd { background: var(--teal-soft); border: 1px solid var(--teal-border); color: #134e4a; padding: 11px; margin-top: 8px; }
-.res-dmg { background: var(--amber-soft); border: 1px solid var(--amber-border); color: #78350f; }
+.res-spd { padding: 11px; margin-top: 8px; }
 .res-row {
   display: flex;
   justify-content: space-between;
@@ -149,26 +187,24 @@ h2 {
   font-size: 13px;
 }
 .res-row:last-child { margin-bottom: 0; }
-.res-big { font-size: 17px; font-weight: 800; }
-.res-evd .res-big { color: #1d4ed8; }
-.res-dmg .res-big { color: #b45309; }
+.res-big { font-size: 17px; font-weight: 800; color: var(--text-main); }
 .spd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .spd-card {
-  background: #f8fafc;
-  border: 1px solid var(--border-light);
+  background: var(--bg-sec);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 12px;
 }
 .spd-card-title {
   font-size: 13px;
   font-weight: 700;
-  color: #0f766e;
+  color: var(--text-main);
   margin-bottom: 8px;
   text-align: center;
 }
 .g-box {
-  background: #ffffff;
-  border: 1px solid #fde68a;
+  background: var(--bg-subcard);
+  border: 1px solid var(--border);
   border-radius: 9px;
   padding: 10px;
   margin-top: 12px;
@@ -176,16 +212,16 @@ h2 {
 .g-title {
   font-size: 13px;
   font-weight: 700;
-  color: #92400e;
+  color: var(--text-main);
   margin-bottom: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 .g-select {
-  background: #fffbeb;
-  color: #92400e;
-  border: 1px solid #fcd34d;
+  background: var(--bg-sec);
+  color: var(--text-main);
+  border: 1px solid var(--border-in);
   border-radius: 6px;
   padding: 3px 7px;
   font-size: 12px;
@@ -193,36 +229,37 @@ h2 {
 }
 .g-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
 .g-table th {
-  background: #fef3c7;
-  color: #78350f;
+  background: var(--th-bg);
+  color: var(--text-main);
   padding: 6px 4px;
   font-weight: 700;
-  border-bottom: 1px solid #fde68a;
+  border-bottom: 1px solid var(--border);
 }
 .g-table td {
   padding: 5px 4px;
-  border-bottom: 1px solid #fef3c7;
-  color: #334155;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-main);
   font-weight: 500;
 }
 .g-table tr:last-child td { border-bottom: none; }
-.warn { color: #dc2626 !important; font-weight: 700 !important; }
-.chk-lbl { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; color: #334155; }
+.warn { color: var(--danger) !important; font-weight: 700 !important; }
+.chk-lbl { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; color: var(--text-main); }
 .note { font-size: 11px; color: var(--text-sub); margin-top: 10px; line-height: 1.45; text-align: center; }
 </style>
 </head>
 <body>
 <div class="box">
+<button type="button" id="themeBtn" class="theme-btn" onclick="toggleTheme()">🌙 다크모드</button>
 <h2>🌿 에덴 올인원 계산기<span class="credit">by 윤꼬미</span></h2>
 
 <div class="tabs">
-  <button type="button" id="btn-evd" class="tab-btn active-evd" onclick="openTab('evd')">🎯 회피 · 명중</button>
+  <button type="button" id="btn-evd" class="tab-btn active" onclick="openTab('evd')">🎯 회피 · 명중</button>
   <button type="button" id="btn-spd" class="tab-btn" onclick="openTab('spd')">⚡ 역순 비교</button>
   <button type="button" id="btn-dmg" class="tab-btn" onclick="openTab('dmg')">⚔️ 데미지 · 가드</button>
 </div>
 
 <!-- 1. 회피율 & 명중률 탭 -->
-<div id="tab-evd" class="tab-content evd-theme active">
+<div id="tab-evd" class="tab-content active">
   <div class="section">
     <div class="sec-title">🏹 공격자 설정</div>
     <div class="row"><label>공격자 순발력</label><input type="number" class="num-in" id="e_atkAgi" value="200" oninput="calcEvd()"></div>
@@ -234,9 +271,9 @@ h2 {
     <div class="row"><label>방어자 순발력</label><input type="number" class="num-in" id="e_defAgi" value="200" oninput="calcEvd()"></div>
     <div class="row"><label>방어자 회피 보정 (%)</label><input type="number" class="num-in" id="e_defBonus" value="0" oninput="calcEvd()"></div>
   </div>
-  <div class="res-box res-evd">
+  <div class="res-box">
     <div class="res-row"><span>기본 순발 회피율 (5~75%):</span><span id="e_baseEvd" style="font-weight:700;">25.00%</span></div>
-    <hr style="border:none;border-top:1px dashed #93c5fd;margin:8px 0;">
+    <hr style="border:none;border-top:1px dashed var(--border-in);margin:8px 0;">
     <div class="res-row"><span>최종 회피율:</span><span class="res-big" id="e_finalEvd">25.00%</span></div>
     <div class="res-row"><span>최종 명중률:</span><span class="res-big" id="e_finalHit">75.00%</span></div>
   </div>
@@ -244,24 +281,24 @@ h2 {
 </div>
 
 <!-- 2. 역순 비교 계산기 탭 -->
-<div id="tab-spd" class="tab-content spd-theme">
+<div id="tab-spd" class="tab-content">
   <div class="spd-grid">
     <div class="spd-card">
-      <div class="spd-card-title">🔵 대상 A 순발력</div>
+      <div class="spd-card-title">대상 A 순발력</div>
       <div class="row"><label>기준 순발</label><input type="number" class="num-in" id="s_agi1" value="0" oninput="calcSpd()"></div>
       <div class="res-box res-spd">
         <div class="res-row"><span>상향(+20):</span><b id="s_up1">0</b></div>
         <div class="res-row"><span>하향(×0.9):</span><b id="s_dn1">0</b></div>
-        <div class="res-row"><span>변동 범위:</span><span style="color:#0f766e;font-weight:800;" id="s_rng1">0 ~ 0</span></div>
+        <div class="res-row"><span>변동 범위:</span><b id="s_rng1">0 ~ 0</b></div>
       </div>
     </div>
     <div class="spd-card">
-      <div class="spd-card-title">🟢 대상 B 순발력</div>
+      <div class="spd-card-title">대상 B 순발력</div>
       <div class="row"><label>기준 순발</label><input type="number" class="num-in" id="s_agi2" value="0" oninput="calcSpd()"></div>
       <div class="res-box res-spd">
         <div class="res-row"><span>상향(+20):</span><b id="s_up2">0</b></div>
         <div class="res-row"><span>하향(×0.9):</span><b id="s_dn2">0</b></div>
-        <div class="res-row"><span>변동 범위:</span><span style="color:#0f766e;font-weight:800;" id="s_rng2">0 ~ 0</span></div>
+        <div class="res-row"><span>변동 범위:</span><b id="s_rng2">0 ~ 0</b></div>
       </div>
     </div>
   </div>
@@ -269,7 +306,7 @@ h2 {
 </div>
 
 <!-- 3. 데미지 & 가드 계산기 탭 -->
-<div id="tab-dmg" class="tab-content dmg-theme">
+<div id="tab-dmg" class="tab-content">
   <div class="section">
     <div class="sec-title">⚔️ 공격자 (캐릭터 / 페트)</div>
     <div class="row"><label>상태창 공격력 / 레벨</label><div class="grp">공 <input type="number" class="num-in" id="d_atk" value="460" oninput="calcDmg()"> Lv <input type="number" class="num-in" id="d_atkLv" value="140" oninput="calcDmg()"></div></div>
@@ -295,10 +332,10 @@ h2 {
     <div class="row"><label>방어 계수 / 스킬 배율</label><div class="grp">방계수 <input type="number" class="num-in" id="d_defRatio" value="0.75" step="0.05" oninput="calcDmg()"> 배율 <input type="number" class="num-in" id="d_skillMult" value="1.0" step="0.1" oninput="calcDmg()"></div></div>
     <div class="row"><label>서버 피해량 보정 (-17% = 0.83)</label><input type="number" class="num-in" id="d_dmgRate" value="0.83" step="0.01" oninput="calcDmg()"></div>
   </div>
-  <div class="res-box res-dmg">
+  <div class="res-box">
     <div class="res-row"><span>속성 상성 배율:</span><span id="d_elemRes" style="font-weight:700;">1.00배 (0.0%)</span></div>
     <div class="res-row"><span>기대 기본 데미지 (보정 적용):</span><span id="d_baseDmg" style="font-weight:700;">228</span></div>
-    <hr style="border:none;border-top:1px dashed #fcd34d;margin:8px 0;">
+    <hr style="border:none;border-top:1px dashed var(--border-in);margin:8px 0;">
     <div class="res-row"><span>일반 공격 (노크리):</span><span class="res-big" id="d_normDmg">214 ~ 242</span></div>
     <div class="res-row"><span>크리티컬 공격:</span><span class="res-big" id="d_critDmg">392 ~ 421</span></div>
     <div class="g-box">
@@ -313,10 +350,25 @@ h2 {
 <script>
 function valOf(id) { return parseFloat(document.getElementById(id).value) || 0; }
 
+function toggleTheme() {
+  var isDark = document.body.classList.toggle('dark');
+  document.getElementById('themeBtn').innerText = isDark ? '☀️ 모노톤' : '🌙 다크모드';
+  try { localStorage.setItem('eden_calc_theme', isDark ? 'dark' : 'mono'); } catch (e) {}
+}
+
+(function initTheme() {
+  try {
+    if (localStorage.getItem('eden_calc_theme') === 'dark') {
+      document.body.classList.add('dark');
+      document.getElementById('themeBtn').innerText = '☀️ 모노톤';
+    }
+  } catch (e) {}
+})();
+
 function openTab(t) {
   ['evd', 'spd', 'dmg'].forEach(function(k) {
     document.getElementById('tab-' + k).classList.toggle('active', k === t);
-    document.getElementById('btn-' + k).className = 'tab-btn' + (k === t ? (' active-' + k) : '');
+    document.getElementById('btn-' + k).classList.toggle('active', k === t);
   });
 }
 
