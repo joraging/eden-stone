@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>에덴 데미지 계산기</title>
+<style>
+body { font-family: 'Malgun Gothic', sans-serif; background: #ece9e2; color: #333; padding: 16px; display: flex; justify-content: center; margin: 0; }
+.box { background: #fff; border: 2px solid #5c4020; border-radius: 12px; padding: 18px; width: 100%; max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); box-sizing: border-box; }
+h2 { text-align: center; color: #3e2b14; margin: 0 0 14px; font-size: 19px; line-height: 1.3; }
+.credit { display: block; font-size: 11px; font-weight: normal; color: #7a6a58; margin-top: 2px; }
+.section { background: #faf8f5; border: 1px solid #e0d6c3; border-radius: 8px; padding: 11px; margin-bottom: 10px; }
+.sec-title { font-weight: bold; color: #7a552b; margin-bottom: 8px; font-size: 14px; }
+.row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; font-size: 13px; gap: 6px; }
+.row:last-child { margin-bottom: 0; }
+.grp { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.num-in { width: 60px; padding: 4px 5px; border: 1px solid #bba88e; border-radius: 4px; text-align: right; font-size: 13px; }
+.e-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; font-size: 12px; margin-top: 6px; }
+.e-grid .num-in { width: 80%; text-align: center; }
+.res-dmg { background: #5c4020; color: #fff; border-radius: 8px; padding: 14px; margin-top: 12px; }
+.res-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 13px; }
+.res-big { font-size: 17px; font-weight: bold; color: #ffd56b; }
+.g-box { background: #4a3319; border-radius: 6px; padding: 9px; margin-top: 10px; }
+.g-title { font-size: 13px; font-weight: bold; color: #ffd56b; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+.g-select { background: #fff; color: #333; border: none; border-radius: 4px; padding: 2px 6px; font-size: 12px; font-weight: bold; }
+.g-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+.g-table th { background: #3b2813; color: #e0d6c3; padding: 4px; font-weight: normal; border-bottom: 1px solid #6e4e2a; }
+.g-table td { padding: 4px; border-bottom: 1px solid #5c4020; color: #fff; }
+.g-table tr:last-child td { border-bottom: none; }
+.warn { color: #ff8a8a; font-weight: bold; }
+.note { font-size: 11px; color: #666; margin-top: 8px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="box">
+<h2>🌿에덴🌿<br>데미지 &amp; 가드 계산기<span class="credit">by 윤꼬미</span></h2>
+
+<div class="section">
+<div class="sec-title">⚔️ 공격자 (캐릭터 / 페트)</div>
+<div class="row"><label>상태창 공격력 / 레벨</label><div class="grp">공 <input type="number" class="num-in" id="d_atk" value="460" oninput="calcDmg()"> Lv <input type="number" class="num-in" id="d_atkLv" value="140" oninput="calcDmg()"></div></div>
+<div class="e-grid">
+<div>지(땅)<br><input type="number" class="num-in" id="d_aE" value="0" min="0" max="10" oninput="calcDmg()"></div>
+<div>수(물)<br><input type="number" class="num-in" id="d_aW" value="0" min="0" max="10" oninput="calcDmg()"></div>
+<div>화(불)<br><input type="number" class="num-in" id="d_aF" value="0" min="0" max="10" oninput="calcDmg()"></div>
+<div>풍(바람)<br><input type="number" class="num-in" id="d_aA" value="0" min="0" max="10" oninput="calcDmg()"></div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">🛡️ 방어자 (대상)</div>
+<div class="row"><label>상태창 방어력 / 레벨</label><div class="grp">방 <input type="number" class="num-in" id="d_def" value="430" oninput="calcDmg()"> Lv <input type="number" class="num-in" id="d_defLv" value="140" oninput="calcDmg()"></div></div>
+<div class="e-grid">
+<div>지(땅)<br><input type="number" class="num-in" id="d_dE" value="0" min="0" max="10" oninput="calcDmg()"></div>
+<div>수(물)<br><input type="number" class="num-in" id="d_dW" value="0" min="0" max="10" oninput="calcDmg()"></div>
+<div>화(불)<br><input type="number" class="num-in" id="d_dF" value="0" min="0" max="10" oninput="calcDmg()"></div>
+<div>풍(바람)<br><input type="number" class="num-in" id="d_dA" value="0" min="0" max="10" oninput="calcDmg()"></div>
+</div>
+</div>
+
+<div class="section">
+<div class="sec-title">⚙️ 세부 보정 설정</div>
+<div class="row"><label>방어 계수 / 스킬 배율</label><div class="grp">방계수 <input type="number" class="num-in" id="d_defRatio" value="0.75" step="0.05" oninput="calcDmg()"> 배율 <input type="number" class="num-in" id="d_skillMult" value="1.0" step="0.1" oninput="calcDmg()"></div></div>
+<div class="row"><label>서버 피해량 보정 (-17% = 0.83)</label><input type="number" class="num-in" id="d_dmgRate" value="0.83" step="0.01" oninput="calcDmg()"></div>
+</div>
+
+<div class="res-dmg">
+<div class="res-row"><span>속성 상성 배율:</span><span id="d_elemRes">1.00배 (0.0%)</span></div>
+<div class="res-row"><span>기대 기본 데미지 (보정 적용):</span><span id="d_baseDmg">228</span></div>
+<hr style="border-color:#7d5a32;margin:8px 0;">
+<div class="res-row"><span>일반 공격 (노크리):</span><span class="res-big" id="d_normDmg">214 ~ 242</span></div>
+<div class="res-row"><span>크리티컬 공격:</span><span class="res-big" id="d_critDmg">392 ~ 421</span></div>
+<div class="g-box">
+<div class="g-title"><span>🛡️ 가드 시 확률별 피해량</span><select id="d_guardTarget" class="g-select" onchange="calcDmg()"><option value="norm">일반 공격 기준</option><option value="crit">크리티컬 기준</option></select></div>
+<table class="g-table"><thead><tr><th>확률</th><th>피해 비율</th><th>예상 피해량 (최소~최대)</th></tr></thead><tbody id="d_guardBody"></tbody></table>
+</div>
+</div>
+<div class="note">속성 칸은 0~10 입력 (모두 0이면 무상성) / 최종 피해량 0.83(-17%) 및 난수(15/16~17/16) 반영</div>
+</div>
+
+<script>
+function getElemMult(aE, aW, aF, aA, dE, dW, dF, dA) {
+  var p = ((aE * dW - dE * aW) + (aW * dF - dW * aF) + (aF * dA - dF * aA) + (aA * dE - dA * aE)) * 0.5;
+  return { mult: 1 + p / 100, pct: p };
+}
+
+function valOf(id) {
+  return parseFloat(document.getElementById(id).value) || 0;
+}
+
+function calcDmg() {
+  var atk = valOf('d_atk'), atkLv = valOf('d_atkLv') || 1, def = valOf('d_def'), defLv = valOf('d_defLv') || 1;
+  var defRatio = valOf('d_defRatio') || 0.75, skillMult = valOf('d_skillMult') || 1.0, dmgRate = valOf('d_dmgRate') || 0.83;
+  var em = getElemMult(valOf('d_aE'), valOf('d_aW'), valOf('d_aF'), valOf('d_aA'), valOf('d_dE'), valOf('d_dW'), valOf('d_dF'), valOf('d_dA'));
+  document.getElementById('d_elemRes').innerText = em.mult.toFixed(2) + '배 (' + (em.pct > 0 ? '+' : '') + em.pct.toFixed(1) + '%)';
+
+  var effAtk = atk * skillMult, realDef = def * defRatio, base = 0;
+  if (realDef > effAtk) {
+    base = 1;
+  } else if (effAtk < realDef * (8 / 7)) {
+    base = (effAtk / 32) * dmgRate;
+  } else {
+    base = (effAtk - realDef) * 2 * dmgRate;
+  }
+
+  var adj = base * em.mult;
+  var minD = Math.max(1, Math.floor(adj * 15 / 16)), maxD = Math.max(1, Math.floor(adj * 17 / 16));
+  var critB = def * (atkLv / defLv) * 0.5 * dmgRate;
+  var minC = Math.max(1, Math.floor(minD + critB)), maxC = Math.max(1, Math.floor(maxD + critB));
+
+  document.getElementById('d_baseDmg').innerText = Math.max(1, Math.round(adj));
+  document.getElementById('d_normDmg').innerText = minD + ' ~ ' + maxD;
+  document.getElementById('d_critDmg').innerText = minC + ' ~ ' + maxC;
+
+  var isC = document.getElementById('d_guardTarget').value === 'crit';
+  var tMin = isC ? minC : minD, tMax = isC ? maxC : maxD;
+  var tbody = document.getElementById('d_guardBody');
+  tbody.innerHTML = '';
+
+  function addGuardRow(prob, label, rate, isWarn) {
+    var txt = 'MISS (0)';
+    if (rate > 0) {
+      var g1 = Math.max(1, Math.floor(tMin * rate)), g2 = Math.max(1, Math.floor(tMax * rate));
+      txt = (g1 === g2) ? String(g1) : (g1 + ' ~ ' + g2);
+    }
+    var cls = isWarn ? ' class="warn"' : '';
+    tbody.innerHTML += '<tr><td>' + prob + '</td><td>' + label + '</td><td' + cls + '>' + txt + '</td></tr>';
+  }
+
+  addGuardRow('25%', 'MISS', 0, false);
+  addGuardRow('25%', '10%', 0.10, false);
+  addGuardRow('20%', '20%', 0.20, false);
+  addGuardRow('15%', '30%', 0.30, false);
+  addGuardRow('10%', '40%', 0.40, false);
+  addGuardRow('5%', '50%', 0.50, true);
+}
+
+calcDmg();
+</script>
+</body>
+</html>
