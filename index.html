@@ -18,8 +18,6 @@
   --border-in: #d4d4d8;
   --text-main: #18181b;
   --text-sub: #71717a;
-  --accent: #18181b;
-  --accent-text: #ffffff;
   --danger: #dc2626;
   --th-bg: #e4e4e7;
   --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.06);
@@ -37,8 +35,6 @@ body.dark {
   --border-in: #3f3f46;
   --text-main: #f4f4f5;
   --text-sub: #a1a1aa;
-  --accent: #fafafa;
-  --accent-text: #09090b;
   --danger: #f87171;
   --th-bg: #323238;
   --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
@@ -57,9 +53,9 @@ body {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 20px;
+  padding: 22px 20px;
   width: 100%;
-  max-width: 480px;
+  max-width: 500px;
   box-shadow: var(--shadow);
   box-sizing: border-box;
   position: relative;
@@ -72,8 +68,8 @@ body {
   color: var(--text-main);
   border: 1px solid var(--border-in);
   border-radius: 20px;
-  padding: 5px 11px;
-  font-size: 11px;
+  padding: 6px 12px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.15s;
@@ -82,15 +78,15 @@ body {
 h2 {
   text-align: center;
   color: var(--text-main);
-  margin: 4px 0 14px;
-  font-size: 19px;
+  margin: 8px 0 16px;
+  font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.3px;
   line-height: 1.35;
 }
 .credit {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--text-sub);
   margin-top: 3px;
@@ -105,10 +101,10 @@ h2 {
 }
 .tab-btn {
   flex: 1;
-  padding: 9px 4px;
+  padding: 10px 4px;
   border: none;
   border-radius: 9px;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   cursor: pointer;
   background: transparent;
@@ -127,34 +123,34 @@ h2 {
   background: var(--bg-sec);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 13px;
-  margin-bottom: 10px;
+  padding: 14px;
+  margin-bottom: 12px;
 }
 .sec-title {
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: 9px;
-  font-size: 13.5px;
+  margin-bottom: 10px;
+  font-size: 15px;
 }
 .row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
-  font-size: 13px;
+  margin-bottom: 9px;
+  font-size: 14.5px;
   color: var(--text-main);
   gap: 6px;
 }
 .row:last-child { margin-bottom: 0; }
-.grp { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.grp { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
 .num-in {
-  width: 66px;
-  padding: 5px 7px;
+  width: 72px;
+  padding: 6px 8px;
   border: 1px solid var(--border-in);
   background: var(--bg-input);
   border-radius: 7px;
   text-align: right;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
   color: var(--text-main);
 }
@@ -164,56 +160,56 @@ h2 {
   grid-template-columns: repeat(4, 1fr);
   gap: 6px;
   text-align: center;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-sub);
-  margin-top: 8px;
+  margin-top: 10px;
 }
-.e-grid .num-in { width: 82%; text-align: center; margin-top: 3px; }
+.e-grid .num-in { width: 82%; text-align: center; margin-top: 4px; }
 .res-box {
   background: var(--bg-res);
   border: 1px solid var(--border-in);
   border-radius: 12px;
-  padding: 15px;
+  padding: 16px;
   margin-top: 12px;
   color: var(--text-main);
 }
-.res-spd { padding: 11px; margin-top: 8px; }
+.res-spd { padding: 12px; margin-top: 10px; }
 .res-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 6px;
-  font-size: 13px;
+  margin-bottom: 7px;
+  font-size: 14.5px;
 }
 .res-row:last-child { margin-bottom: 0; }
-.res-big { font-size: 17px; font-weight: 800; color: var(--text-main); }
+.res-big { font-size: 19px; font-weight: 800; color: var(--text-main); }
 .spd-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .spd-card {
   background: var(--bg-sec);
   border: 1px solid var(--border);
   border-radius: 12px;
-  padding: 12px;
+  padding: 13px;
 }
 .spd-card-title {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   text-align: center;
 }
 .g-box {
   background: var(--bg-subcard);
   border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 10px;
-  margin-top: 12px;
+  border-radius: 10px;
+  padding: 12px;
+  margin-top: 14px;
 }
 .g-title {
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--text-main);
-  margin-bottom: 8px;
+  margin-bottom: 9px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -223,28 +219,29 @@ h2 {
   color: var(--text-main);
   border: 1px solid var(--border-in);
   border-radius: 6px;
-  padding: 3px 7px;
-  font-size: 12px;
+  padding: 4px 8px;
+  font-size: 13px;
   font-weight: 700;
 }
-.g-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: center; }
+.g-table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: center; }
 .g-table th {
   background: var(--th-bg);
   color: var(--text-main);
-  padding: 6px 4px;
+  padding: 7px 4px;
   font-weight: 700;
   border-bottom: 1px solid var(--border);
 }
 .g-table td {
-  padding: 5px 4px;
+  padding: 6px 4px;
   border-bottom: 1px solid var(--border);
   color: var(--text-main);
   font-weight: 500;
 }
 .g-table tr:last-child td { border-bottom: none; }
 .warn { color: var(--danger) !important; font-weight: 700 !important; }
-.chk-lbl { display: flex; align-items: center; gap: 6px; font-size: 13px; cursor: pointer; color: var(--text-main); }
-.note { font-size: 11px; color: var(--text-sub); margin-top: 10px; line-height: 1.45; text-align: center; }
+.chk-lbl { display: flex; align-items: center; gap: 6px; font-size: 14.5px; cursor: pointer; color: var(--text-main); }
+.chk-lbl input { width: 16px; height: 16px; }
+.note { font-size: 12.5px; color: var(--text-sub); margin-top: 12px; line-height: 1.45; text-align: center; }
 </style>
 </head>
 <body>
@@ -273,7 +270,7 @@ h2 {
   </div>
   <div class="res-box">
     <div class="res-row"><span>기본 순발 회피율 (5~75%):</span><span id="e_baseEvd" style="font-weight:700;">25.00%</span></div>
-    <hr style="border:none;border-top:1px dashed var(--border-in);margin:8px 0;">
+    <hr style="border:none;border-top:1px dashed var(--border-in);margin:9px 0;">
     <div class="res-row"><span>최종 회피율:</span><span class="res-big" id="e_finalEvd">25.00%</span></div>
     <div class="res-row"><span>최종 명중률:</span><span class="res-big" id="e_finalHit">75.00%</span></div>
   </div>
@@ -305,7 +302,7 @@ h2 {
   <div class="note">기준 순발 입력 시 상향(순발+20)과 하향((순발+20)×0.9) 역순 구간을 나란히 비교합니다.</div>
 </div>
 
-<!-- 3. 데미지 & 가드 계산기 탭 -->
+  <!-- 3. 데미지 & 가드 계산기 탭 -->
 <div id="tab-dmg" class="tab-content">
   <div class="section">
     <div class="sec-title">⚔️ 공격자 (캐릭터 / 페트)</div>
@@ -335,7 +332,7 @@ h2 {
   <div class="res-box">
     <div class="res-row"><span>속성 상성 배율:</span><span id="d_elemRes" style="font-weight:700;">1.00배 (0.0%)</span></div>
     <div class="res-row"><span>기대 기본 데미지 (보정 적용):</span><span id="d_baseDmg" style="font-weight:700;">228</span></div>
-    <hr style="border:none;border-top:1px dashed var(--border-in);margin:8px 0;">
+    <hr style="border:none;border-top:1px dashed var(--border-in);margin:9px 0;">
     <div class="res-row"><span>일반 공격 (노크리):</span><span class="res-big" id="d_normDmg">214 ~ 242</span></div>
     <div class="res-row"><span>크리티컬 공격:</span><span class="res-big" id="d_critDmg">392 ~ 421</span></div>
     <div class="g-box">
@@ -444,4 +441,3 @@ calcDmg();
 </script>
 </body>
 </html>
-  
