@@ -334,7 +334,6 @@ h2 {
   </div>
   <div class="note">기준 순발 입력 시 상향(순발+20)과 하향((순발+20)×0.9) 역순 구간을 나란히 비교합니다.</div>
 </div>
-
 <!-- 3. 데미지 & 가드 계산기 탭 -->
 <div id="tab-dmg" class="tab-content">
   <div class="section">
