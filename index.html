@@ -55,7 +55,7 @@ body {
   border-radius: 16px;
   padding: 24px 20px;
   width: 100%;
-  max-width: 530px;
+  max-width: 540px;
   box-shadow: var(--shadow);
   box-sizing: border-box;
   position: relative;
@@ -175,30 +175,37 @@ h2 {
   color: var(--text-main);
 }
 .num-in:focus { outline: none; border-color: var(--text-main); }
-.e-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--text-sub);
+.e-wrap {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
   margin-top: 8px;
 }
-.e-grid .num-in { width: 82%; text-align: center; margin-top: 4px; }
-.e-quick {
+.e-grid {
+  flex: 1;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 5px;
-  margin-top: 8px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+.e-grid .num-in { width: 100%; box-sizing: border-box; text-align: center; margin-top: 4px; padding: 5px 2px; }
+.e-quick-side {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 118px;
+  flex-shrink: 0;
 }
 .q-btn {
   background: var(--bg-input);
   color: var(--text-main);
   border: 1px solid var(--border-in);
-  border-radius: 6px;
-  padding: 5px 0;
-  font-size: 12px;
+  border-radius: 5px;
+  padding: 4px 0;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
   transition: all 0.12s;
@@ -288,6 +295,7 @@ h2 {
 #tab-dmg .sec-title { font-size: 14.5px; margin-bottom: 9px; }
 #tab-dmg .row { font-size: 14px; margin-bottom: 8px; }
 #tab-dmg .num-in { width: 68px; padding: 5px 7px; font-size: 14px; }
+#tab-dmg .e-grid .num-in { width: 100%; padding: 5px 2px; }
 #tab-dmg .res-box { padding: 14px; }
 #tab-dmg .res-row { font-size: 14px; margin-bottom: 6px; }
 #tab-dmg .res-big { font-size: 18.5px; }
@@ -360,35 +368,39 @@ h2 {
   <div class="section">
     <div class="sec-title">⚔️ 공격자 (캐릭터 / 페트)</div>
     <div class="row"><label>상태창 공격력 / 레벨</label><div class="grp">공 <input type="number" class="num-in" id="d_atk" value="0" oninput="calcDmg()"> Lv <input type="number" class="num-in" id="d_atkLv" value="0" oninput="calcDmg()"></div></div>
-    <div class="e-grid">
-      <div>지(땅)<br><input type="number" class="num-in" id="d_aE" value="0" min="0" max="10" oninput="onElemInput('a','E')"></div>
-      <div>수(물)<br><input type="number" class="num-in" id="d_aW" value="0" min="0" max="10" oninput="onElemInput('a','W')"></div>
-      <div>화(불)<br><input type="number" class="num-in" id="d_aF" value="0" min="0" max="10" oninput="onElemInput('a','F')"></div>
-      <div>풍(바람)<br><input type="number" class="num-in" id="d_aA" value="0" min="0" max="10" oninput="onElemInput('a','A')"></div>
-    </div>
-    <div class="e-quick">
-      <button type="button" class="q-btn" onclick="setPureElem('a','E')">지10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('a','W')">수10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('a','F')">화10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('a','A')">풍10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('a','')">무(0)</button>
+    <div class="e-wrap">
+      <div class="e-grid">
+        <div>지(땅)<br><input type="number" class="num-in" id="d_aE" value="0" min="0" max="10" oninput="onElemInput('a','E')"></div>
+        <div>수(물)<br><input type="number" class="num-in" id="d_aW" value="0" min="0" max="10" oninput="onElemInput('a','W')"></div>
+        <div>화(불)<br><input type="number" class="num-in" id="d_aF" value="0" min="0" max="10" oninput="onElemInput('a','F')"></div>
+        <div>풍(바람)<br><input type="number" class="num-in" id="d_aA" value="0" min="0" max="10" oninput="onElemInput('a','A')"></div>
+      </div>
+      <div class="e-quick-side">
+        <button type="button" class="q-btn" onclick="setPureElem('a','E')">지10</button>
+        <button type="button" class="q-btn" onclick="setPureElem('a','W')">수10</button>
+        <button type="button" class="q-btn" onclick="setPureElem('a','F')">화10</button>
+        <button type="button" class="q-btn" onclick="setPureElem('a','A')">풍10</button>
+        <button type="button" class="q-btn" style="grid-column:span 2;" onclick="setPureElem('a','')">무(0)</button>
+      </div>
     </div>
   </div>
   <div class="section">
     <div class="sec-title">🛡️ 방어자 (대상)</div>
     <div class="row"><label>상태창 방어력 / 레벨</label><div class="grp">방 <input type="number" class="num-in" id="d_def" value="0" oninput="calcDmg()"> Lv <input type="number" class="num-in" id="d_defLv" value="0" oninput="calcDmg()"></div></div>
-    <div class="e-grid">
-      <div>지(땅)<br><input type="number" class="num-in" id="d_dE" value="0" min="0" max="10" oninput="onElemInput('d','E')"></div>
-      <div>수(물)<br><input type="number" class="num-in" id="d_dW" value="0" min="0" max="10" oninput="onElemInput('d','W')"></div>
-      <div>화(불)<br><input type="number" class="num-in" id="d_dF" value="0" min="0" max="10" oninput="onElemInput('d','F')"></div>
-      <div>풍(바람)<br><input type="number" class="num-in" id="d_dA" value="0" min="0" max="10" oninput="onElemInput('d','A')"></div>
-    </div>
-    <div class="e-quick">
-      <button type="button" class="q-btn" onclick="setPureElem('d','E')">지10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('d','W')">수10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('d','F')">화10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('d','A')">풍10</button>
-      <button type="button" class="q-btn" onclick="setPureElem('d','')">무(0)</button>
+    <div class="e-wrap">
+      <div class="e-grid">
+        <div>지(땅)<br><input type="number" class="num-in" id="d_dE" value="0" min="0" max="10" oninput="onElemInput('d','E')"></div>
+        <div>수(물)<br><input type="number" class="num-in" id="d_dW" value="0" min="0" max="10" oninput="onElemInput('d','W')"></div>
+        <div>화(불)<br><input type="number" class="num-in" id="d_dF" value="0" min="0" max="10" oninput="onElemInput('d','F')"></div>
+        <div>풍(바람)<br><input type="number" class="num-in" id="d_dA" value="0" min="0" max="10" oninput="onElemInput('d','A')"></div>
+      </div>
+      <div class="e-quick-side">
+        <button type="button" class="q-btn" onclick="setPureElem('d','E')">지10</button>
+        <button type="button" class="q-btn" onclick="setPureElem('d','W')">수10</button>
+        <button type="button" class="q-btn" onclick="setPureElem('d','F')">화10</button>
+        <button type="button" class="q-btn" onclick="setPureElem('d','A')">풍10</button>
+        <button type="button" class="q-btn" style="grid-column:span 2;" onclick="setPureElem('d','')">무(0)</button>
+      </div>
     </div>
   </div>
   <div class="section">
