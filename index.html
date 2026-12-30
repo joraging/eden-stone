@@ -340,20 +340,20 @@ h2 {
     <div class="sec-title">⚔️ 공격자 (캐릭터 / 페트)</div>
     <div class="row"><label>상태창 공격력 / 레벨</label><div class="grp">공 <input type="number" class="num-in" id="d_atk" value="0" oninput="calcDmg()"> Lv <input type="number" class="num-in" id="d_atkLv" value="0" oninput="calcDmg()"></div></div>
     <div class="e-grid">
-      <div>지(땅)<br><input type="number" class="num-in" id="d_aE" value="0" min="0" max="10" oninput="calcDmg()"></div>
-      <div>수(물)<br><input type="number" class="num-in" id="d_aW" value="0" min="0" max="10" oninput="calcDmg()"></div>
-      <div>화(불)<br><input type="number" class="num-in" id="d_aF" value="0" min="0" max="10" oninput="calcDmg()"></div>
-      <div>풍(바람)<br><input type="number" class="num-in" id="d_aA" value="0" min="0" max="10" oninput="calcDmg()"></div>
+      <div>지(땅)<br><input type="number" class="num-in" id="d_aE" value="0" min="0" max="10" oninput="onElemInput('a','E')"></div>
+      <div>수(물)<br><input type="number" class="num-in" id="d_aW" value="0" min="0" max="10" oninput="onElemInput('a','W')"></div>
+      <div>화(불)<br><input type="number" class="num-in" id="d_aF" value="0" min="0" max="10" oninput="onElemInput('a','F')"></div>
+      <div>풍(바람)<br><input type="number" class="num-in" id="d_aA" value="0" min="0" max="10" oninput="onElemInput('a','A')"></div>
     </div>
   </div>
   <div class="section">
     <div class="sec-title">🛡️ 방어자 (대상)</div>
     <div class="row"><label>상태창 방어력 / 레벨</label><div class="grp">방 <input type="number" class="num-in" id="d_def" value="0" oninput="calcDmg()"> Lv <input type="number" class="num-in" id="d_defLv" value="0" oninput="calcDmg()"></div></div>
     <div class="e-grid">
-      <div>지(땅)<br><input type="number" class="num-in" id="d_dE" value="0" min="0" max="10" oninput="calcDmg()"></div>
-      <div>수(물)<br><input type="number" class="num-in" id="d_dW" value="0" min="0" max="10" oninput="calcDmg()"></div>
-      <div>화(불)<br><input type="number" class="num-in" id="d_dF" value="0" min="0" max="10" oninput="calcDmg()"></div>
-      <div>풍(바람)<br><input type="number" class="num-in" id="d_dA" value="0" min="0" max="10" oninput="calcDmg()"></div>
+      <div>지(땅)<br><input type="number" class="num-in" id="d_dE" value="0" min="0" max="10" oninput="onElemInput('d','E')"></div>
+      <div>수(물)<br><input type="number" class="num-in" id="d_dW" value="0" min="0" max="10" oninput="onElemInput('d','W')"></div>
+      <div>화(불)<br><input type="number" class="num-in" id="d_dF" value="0" min="0" max="10" oninput="onElemInput('d','F')"></div>
+      <div>풍(바람)<br><input type="number" class="num-in" id="d_dA" value="0" min="0" max="10" oninput="onElemInput('d','A')"></div>
     </div>
   </div>
   <div class="section">
@@ -372,7 +372,7 @@ h2 {
       <table class="g-table"><thead><tr><th>확률</th><th>피해 비율</th><th>예상 피해량 (최소~최대)</th></tr></thead><tbody id="d_guardBody"></tbody></table>
     </div>
   </div>
-  <div class="note">속성 칸은 0~10 입력 (모두 0이면 무상성) / 최종 피해량 0.83(-17%) 및 난수(15/16~17/16) 반영</div>
+  <div class="note">속성 합계는 최대 10까지 자동 조절됩니다 (모두 0이면 무상성) / 난수(15/16~17/16) 반영</div>
 </div>
 </div>
 
@@ -489,6 +489,41 @@ function calcSpd() {
     document.getElementById('s_rng' + n).innerText = dn + ' ~ ' + up;
   });
 }
+function onElemInput(grp, key) {
+  var keys = ['E', 'W', 'F', 'A'];
+  var opp = { E: 'F', F: 'E', W: 'A', A: 'W' };
+  var curEl = document.getElementById('d_' + grp + key);
+  var rawVal = curEl.value;
+  var val = Math.floor(parseFloat(rawVal) || 0);
+  if (val < 0) val = 0;
+  if (val > 10) val = 10;
+  if (rawVal !== '' && String(val) !== rawVal) curEl.value = val;
+
+  var vals = {};
+  var sum = 0;
+  keys.forEach(function(k) {
+    var v = (k === key) ? val : Math.floor(valOf('d_' + grp + k));
+    vals[k] = v;
+    sum += v;
+  });
+
+  if (sum > 10) {
+    var excess = sum - 10;
+    var order = [opp[key]];
+    keys.forEach(function(k) {
+      if (k !== key && k !== opp[key]) order.push(k);
+    });
+    order.forEach(function(k) {
+      if (excess <= 0) return;
+      var take = Math.min(vals[k], excess);
+      vals[k] -= take;
+      excess -= take;
+      document.getElementById('d_' + grp + k).value = vals[k];
+    });
+  }
+  calcDmg();
+}
+
 function getElemMult(aE, aW, aF, aA, dE, dW, dF, dA) {
   var p = ((aE * dW - dE * aW) + (aW * dF - dW * aF) + (aF * dA - dF * aA) + (aA * dE - dA * aE)) * 0.5;
   return { mult: 1 + p / 100, pct: p };
@@ -537,7 +572,6 @@ function calcDmg() {
   addGuardRow('15%', '30%', 0.30, false); addGuardRow('10%', '40%', 0.40, false); addGuardRow('5%', '50%', 0.50, true);
 }
 
-// 입력칸 클릭 시 기본 0 자동 지움 및 빈칸 복구 편의 기능
 document.querySelectorAll('input[type="number"]').forEach(function(el) {
   el.addEventListener('focus', function() {
     if (this.value === '0') {
