@@ -358,7 +358,7 @@ h2 {
     <div class="res-row"><span>최종 방어자 회피율:</span><span class="res-big" id="finalDodge">0.00%</span></div>
     <div class="res-row"><span>최종 공격자 명중률:</span><span class="res-big" id="finalHit">0.00%</span></div>
   </div>
-  <div class="note">일반: 회피 0%~75% / 활: 기본 회피 +40% 후 40%~70% 제한 (명중 30%~60%)</div>
+  <div class="note">일반: 회피 0%~75% / 활: 회피 +40% 후 40%~70% 제한 (명중 30%~60%)</div>
 </div>
 
 <!-- 2. 역순 비교 계산기 탭 -->
@@ -510,15 +510,16 @@ function calculateDodge() {
   }
 
   var baseDodge = Math.min(75, Math.max(0, rawBaseDodge));
-  var finalDodge = baseDodge;
+  var finalDodge = 0;
 
   if (isBow) {
-    finalDodge = Math.min(70, Math.max(40, baseDodge + 40)) + defDodgeBonus - atkHitBonus;
+    var bowRaw = baseDodge + 40 + defDodgeBonus - atkHitBonus;
+    finalDodge = Math.min(70, Math.max(40, bowRaw));
   } else {
-    finalDodge = baseDodge + defDodgeBonus - atkHitBonus;
+    var normRaw = baseDodge + defDodgeBonus - atkHitBonus;
+    finalDodge = Math.min(100, Math.max(0, normRaw));
   }
 
-  finalDodge = Math.min(100, Math.max(0, finalDodge));
   var finalHit = 100 - finalDodge;
 
   document.getElementById('baseDodge').innerText = baseDodge.toFixed(2) + '%';
