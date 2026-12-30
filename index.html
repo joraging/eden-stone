@@ -446,7 +446,7 @@ function openTab(t) {
   currentTab = t;
   var tabs = ['evd', 'spd', 'dmg'];
   for (var i = 0; i < tabs.length; i++) {
-    var k = tabs[i];
+    var k = tabs.at(i);
     document.getElementById('tab-' + k).classList.toggle('active', k === t);
     document.getElementById('btn-' + k).classList.toggle('active', k === t);
   }
@@ -469,7 +469,7 @@ function resetCurrentTab() {
     document.getElementById('d_atkLv').value = 0;
     var eIds = ['d_aE', 'd_aW', 'd_aF', 'd_aA', 'd_dE', 'd_dW', 'd_dF', 'd_dA'];
     for (var i = 0; i < eIds.length; i++) {
-      document.getElementById(eIds[i]).value = 0;
+      document.getElementById(eIds.at(i)).value = 0;
     }
     document.getElementById('d_def').value = 0;
     document.getElementById('d_defLv').value = 0;
@@ -523,9 +523,7 @@ function calculateDodge() {
 }
 
 function calcSpd() {
-  var nums =;
-  for (var i = 0; i < nums.length; i++) {
-    var n = nums[i];
+  for (var n = 1; n <= 2; n++) {
     var base = valOf('s_agi' + n);
     if (base <= 0) {
       document.getElementById('s_up' + n).innerText = '0';
@@ -544,7 +542,7 @@ function calcSpd() {
 function setPureElem(grp, key) {
   var keys = ['E', 'W', 'F', 'A'];
   for (var i = 0; i < keys.length; i++) {
-    var k = keys[i];
+    var k = keys.at(i);
     document.getElementById('d_' + grp + k).value = (k === key) ? 10 : 0;
   }
   calcDmg();
@@ -563,7 +561,7 @@ function onElemInput(grp, key) {
   var vals = {};
   var sum = 0;
   for (var i = 0; i < keys.length; i++) {
-    var k = keys[i];
+    var k = keys.at(i);
     var v = (k === key) ? val : Math.floor(valOf('d_' + grp + k));
     vals[k] = v;
     sum += v;
@@ -573,12 +571,12 @@ function onElemInput(grp, key) {
     var excess = sum - 10;
     var order = [opp[key]];
     for (var j = 0; j < keys.length; j++) {
-      var k2 = keys[j];
+      var k2 = keys.at(j);
       if (k2 !== key && k2 !== opp[key]) order.push(k2);
     }
     for (var m = 0; m < order.length; m++) {
       if (excess <= 0) break;
-      var k3 = order[m];
+      var k3 = order.at(m);
       var take = Math.min(vals[k3], excess);
       vals[k3] -= take;
       excess -= take;
@@ -608,8 +606,8 @@ function calcDmg() {
     document.getElementById('d_critDmg').innerText = '0 ~ 0';
     var emptyRows = [['25%', 'MISS', false], ['25%', '10%', false], ['20%', '20%', false], ['15%', '30%', false], ['10%', '40%', false], ['5%', '50%', true]];
     for (var i = 0; i < emptyRows.length; i++) {
-      var r = emptyRows[i];
-      tbody.innerHTML += '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td' + (r[2] ? ' class="warn"' : '') + '>0</td></tr>';
+      var r = emptyRows.at(i);
+      tbody.innerHTML += '<tr><td>' + r.at(0) + '</td><td>' + r.at(1) + '</td><td' + (r.at(2) ? ' class="warn"' : '') + '>0</td></tr>';
     }
     return;
   }
@@ -642,14 +640,14 @@ function calcDmg() {
 
 var numInputs = document.querySelectorAll('input[type="number"]');
 for (var idx = 0; idx < numInputs.length; idx++) {
-  numInputs[idx].addEventListener('focus', function() {
+  numInputs.at(idx).addEventListener('focus', function() {
     if (this.value === '0') {
       this.value = '';
     } else {
       this.select();
     }
   });
-  numInputs[idx].addEventListener('blur', function() {
+  numInputs.at(idx).addEventListener('blur', function() {
     if (this.value.trim() === '') {
       this.value = '0';
       this.dispatchEvent(new Event('input'));
