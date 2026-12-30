@@ -353,12 +353,12 @@ h2 {
     <div class="row"><label for="defDodgeBonus">방어자 회피율 보정 (%)</label><input type="number" class="num-in" id="defDodgeBonus" value="0" step="0.1" oninput="calculateDodge()"></div>
   </div>
   <div class="res-box">
-    <div class="res-row"><span>기본 순발 회피율:</span><span id="baseDodge" style="font-weight:700;">0.00%</span></div>
+    <div class="res-row"><span>기본 순발 회피율 (0%~75%):</span><span id="baseDodge" style="font-weight:700;">0.00%</span></div>
     <hr style="border:none;border-top:1px dashed var(--border-in);margin:10px 0;">
     <div class="res-row"><span>최종 방어자 회피율:</span><span class="res-big" id="finalDodge">0.00%</span></div>
     <div class="res-row"><span>최종 공격자 명중률:</span><span class="res-big" id="finalHit">0.00%</span></div>
   </div>
-  <div class="note">일반: 회피 0%~75% / 활: 회피 +40% 후 40%~70% 제한 (명중 30%~60%)</div>
+  <div class="note">일반: 회피 0%~75% / 활: 기본 회피 +40% 후 40%~70% 제한 (명중 30%~60%)</div>
 </div>
 
 <!-- 2. 역순 비교 계산기 탭 -->
@@ -504,27 +504,21 @@ function calculateDodge() {
     return;
   }
 
-  var rawBaseDodge = 0;
-  if (defDex > atkDex) {
-    if (atkDex <= 0) {
-      rawBaseDodge = 75;
-    } else {
-      var diff = defDex - atkDex;
-      rawBaseDodge = Math.sqrt(diff / 200) * (defDex / atkDex) * 100;
-    }
-  }
+  var ratio = (defDex + 1) / (atkDex + 1);
+  var rawBaseDodge = 30 * Math.pow(ratio, 0.1116);
+  if (defDex === 0 && atkDex > 0) rawBaseDodge = 0;
 
   var baseDodge = Math.min(75, Math.max(0, rawBaseDodge));
   var finalDodge = 0;
 
   if (isBow) {
-    var bowRaw = baseDodge + 40 + defDodgeBonus - atkHitBonus;
-    finalDodge = Math.min(70, Math.max(40, bowRaw));
+    var bowBase = Math.min(70, Math.max(40, baseDodge + 40));
+    finalDodge = bowBase + defDodgeBonus - atkHitBonus;
   } else {
-    var normRaw = baseDodge + defDodgeBonus - atkHitBonus;
-    finalDodge = Math.min(75, Math.max(0, normRaw));
+    finalDodge = baseDodge + defDodgeBonus - atkHitBonus;
   }
 
+  finalDodge = Math.min(100, Math.max(0, finalDodge));
   var finalHit = 100 - finalDodge;
 
   document.getElementById('baseDodge').innerText = baseDodge.toFixed(2) + '%';
