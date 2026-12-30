@@ -261,7 +261,7 @@ h2 {
 .warn { color: var(--danger) !important; font-weight: 700 !important; }
 .chk-lbl { display: flex; align-items: center; gap: 7px; font-size: 15.5px; cursor: pointer; color: var(--text-main); }
 .chk-lbl input { width: 18px; height: 18px; }
-.note { font-size: 13.5px; color: var(--text-sub); margin-top: 12px; line-height: 1.5; text-align: center; }
+.note { font-size: 13px; color: var(--text-sub); margin-top: 12px; line-height: 1.5; text-align: center; }
 
 #tab-dmg .section { padding: 13px; margin-bottom: 10px; }
 #tab-dmg .sec-title { font-size: 14.5px; margin-bottom: 9px; }
@@ -294,7 +294,7 @@ h2 {
     <div class="sec-title">🏹 공격자 설정</div>
     <div class="row"><label for="atkDex">공격자 순발력</label><input type="number" class="num-in" id="atkDex" value="0" min="0" oninput="calculateDodge()"></div>
     <div class="row"><label for="atkHitBonus">공격자 명중률 보정 (%)</label><input type="number" class="num-in" id="atkHitBonus" value="0" step="0.1" oninput="calculateDodge()"></div>
-    <div class="row"><label class="chk-lbl"><input type="checkbox" id="isBow" onchange="calculateDodge()"> 활 무기 공격 (명중률 추가 -20%)</label></div>
+    <div class="row"><label class="chk-lbl"><input type="checkbox" id="isBow" onchange="calculateDodge()"> 활 무기 공격 (회피 +40%, 상한 70%)</label></div>
   </div>
   <div class="section">
     <div class="sec-title">🛡️ 방어자 설정</div>
@@ -302,12 +302,12 @@ h2 {
     <div class="row"><label for="defDodgeBonus">방어자 회피율 보정 (%)</label><input type="number" class="num-in" id="defDodgeBonus" value="0" step="0.1" oninput="calculateDodge()"></div>
   </div>
   <div class="res-box">
-    <div class="res-row"><span>기본 회피율 (5%~75% 보정):</span><span id="baseDodge" style="font-weight:700;">0.00%</span></div>
+    <div class="res-row"><span>기본 순발 회피율:</span><span id="baseDodge" style="font-weight:700;">0.00%</span></div>
     <hr style="border:none;border-top:1px dashed var(--border-in);margin:10px 0;">
     <div class="res-row"><span>최종 방어자 회피율:</span><span class="res-big" id="finalDodge">0.00%</span></div>
     <div class="res-row"><span>최종 공격자 명중률:</span><span class="res-big" id="finalHit">0.00%</span></div>
   </div>
-  <div class="note">순발력 차이에 따른 기본 회피율(5%~75% 제한)에 보정치 및 활(-20%)을 반영합니다.</div>
+  <div class="note">일반: 회피 0%~75% / 활: 기본 회피 +40% 후 40%~70% 제한 (명중 30%~60%)</div>
 </div>
 
 <!-- 2. 역순 비교 계산기 탭 -->
@@ -439,19 +439,32 @@ function calculateDodge() {
   const defDodgeBonus = parseFloat(document.getElementById('defDodgeBonus').value) || 0;
   const isBow = document.getElementById('isBow').checked;
 
-  if (atkDex <= 0 || defDex <= 0) {
+  if (atkDex <= 0 && defDex <= 0) {
     document.getElementById('baseDodge').innerText = '0.00%';
     document.getElementById('finalDodge').innerText = '0.00%';
     document.getElementById('finalHit').innerText = '0.00%';
     return;
   }
 
-  const diff = Math.abs(defDex - atkDex);
-  let rawBaseDodge = Math.sqrt(diff / 200) * (defDex / atkDex) * 100;
-  let baseDodge = Math.min(75, Math.max(5, rawBaseDodge));
-  const bowPenalty = isBow ? 20 : 0;
+  let rawBaseDodge = 0;
+  if (defDex > atkDex) {
+    if (atkDex <= 0) {
+      rawBaseDodge = 75;
+    } else {
+      const diff = defDex - atkDex;
+      rawBaseDodge = Math.sqrt(diff / 200) * (defDex / atkDex) * 100;
+    }
+  }
 
-  let finalDodge = baseDodge + defDodgeBonus - atkHitBonus + bowPenalty;
+  let baseDodge = Math.min(75, Math.max(0, rawBaseDodge));
+  let finalDodge = baseDodge;
+
+  if (isBow) {
+    finalDodge = Math.min(70, Math.max(40, baseDodge + 40)) + defDodgeBonus - atkHitBonus;
+  } else {
+    finalDodge = baseDodge + defDodgeBonus - atkHitBonus;
+  }
+
   finalDodge = Math.min(100, Math.max(0, finalDodge));
   let finalHit = 100 - finalDodge;
 
@@ -523,6 +536,23 @@ function calcDmg() {
   addGuardRow('25%', 'MISS', 0, false); addGuardRow('25%', '10%', 0.10, false); addGuardRow('20%', '20%', 0.20, false);
   addGuardRow('15%', '30%', 0.30, false); addGuardRow('10%', '40%', 0.40, false); addGuardRow('5%', '50%', 0.50, true);
 }
+
+// 입력칸 클릭 시 기본 0 자동 지움 및 빈칸 복구 편의 기능
+document.querySelectorAll('input[type="number"]').forEach(function(el) {
+  el.addEventListener('focus', function() {
+    if (this.value === '0') {
+      this.value = '';
+    } else {
+      this.select();
+    }
+  });
+  el.addEventListener('blur', function() {
+    if (this.value.trim() === '') {
+      this.value = '0';
+      this.dispatchEvent(new Event('input'));
+    }
+  });
+});
 
 calculateDodge();
 calcSpd();
