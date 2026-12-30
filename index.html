@@ -385,6 +385,7 @@ h2 {
   </div>
   <div class="note">기준 순발 입력 시 상향(순발+20)과 하향((순발+20)×0.9) 역순 구간을 나란히 비교합니다.</div>
 </div>
+
 <!-- 3. 데미지 & 가드 계산기 탭 -->
 <div id="tab-dmg" class="tab-content">
   <div class="section">
@@ -448,12 +449,12 @@ function toggleTheme() {
 
 function openTab(t) {
   currentTab = t;
-  var tabs = ['evd', 'spd', 'dmg'];
-  for (var i = 0; i < tabs.length; i++) {
-    var k = tabs.at(i);
-    document.getElementById('tab-' + k).classList.toggle('active', k === t);
-    document.getElementById('btn-' + k).classList.toggle('active', k === t);
-  }
+  document.getElementById('tab-evd').classList.toggle('active', t === 'evd');
+  document.getElementById('btn-evd').classList.toggle('active', t === 'evd');
+  document.getElementById('tab-spd').classList.toggle('active', t === 'spd');
+  document.getElementById('btn-spd').classList.toggle('active', t === 'spd');
+  document.getElementById('tab-dmg').classList.toggle('active', t === 'dmg');
+  document.getElementById('btn-dmg').classList.toggle('active', t === 'dmg');
 }
 
 function resetCurrentTab() {
@@ -471,10 +472,14 @@ function resetCurrentTab() {
   } else if (currentTab === 'dmg') {
     document.getElementById('d_atk').value = 0;
     document.getElementById('d_atkLv').value = 0;
-    var eIds = ['d_aE', 'd_aW', 'd_aF', 'd_aA', 'd_dE', 'd_dW', 'd_dF', 'd_dA'];
-    for (var i = 0; i < eIds.length; i++) {
-      document.getElementById(eIds.at(i)).value = 0;
-    }
+    document.getElementById('d_aE').value = 0;
+    document.getElementById('d_aW').value = 0;
+    document.getElementById('d_aF').value = 0;
+    document.getElementById('d_aA').value = 0;
+    document.getElementById('d_dE').value = 0;
+    document.getElementById('d_dW').value = 0;
+    document.getElementById('d_dF').value = 0;
+    document.getElementById('d_dA').value = 0;
     document.getElementById('d_def').value = 0;
     document.getElementById('d_defLv').value = 0;
     document.getElementById('d_defRatio').value = 0.75;
@@ -517,7 +522,7 @@ function calculateDodge() {
     finalDodge = Math.min(70, Math.max(40, bowRaw));
   } else {
     var normRaw = baseDodge + defDodgeBonus - atkHitBonus;
-    finalDodge = Math.min(100, Math.max(0, normRaw));
+    finalDodge = Math.min(75, Math.max(0, normRaw));
   }
 
   var finalHit = 100 - finalDodge;
@@ -545,17 +550,14 @@ function calcSpd() {
 }
 
 function setPureElem(grp, key) {
-  var keys = ['E', 'W', 'F', 'A'];
-  for (var i = 0; i < keys.length; i++) {
-    var k = keys.at(i);
-    document.getElementById('d_' + grp + k).value = (k === key) ? 10 : 0;
-  }
+  document.getElementById('d_' + grp + 'E').value = (key === 'E') ? 10 : 0;
+  document.getElementById('d_' + grp + 'W').value = (key === 'W') ? 10 : 0;
+  document.getElementById('d_' + grp + 'F').value = (key === 'F') ? 10 : 0;
+  document.getElementById('d_' + grp + 'A').value = (key === 'A') ? 10 : 0;
   calcDmg();
 }
 
 function onElemInput(grp, key) {
-  var keys = ['E', 'W', 'F', 'A'];
-  var opp = { E: 'F', F: 'E', W: 'A', A: 'W' };
   var curEl = document.getElementById('d_' + grp + key);
   var rawVal = curEl.value;
   var val = Math.floor(parseFloat(rawVal) || 0);
@@ -563,29 +565,35 @@ function onElemInput(grp, key) {
   if (val > 10) val = 10;
   if (rawVal !== '' && String(val) !== rawVal) curEl.value = val;
 
-  var vals = {};
-  var sum = 0;
-  for (var i = 0; i < keys.length; i++) {
-    var k = keys.at(i);
-    var v = (k === key) ? val : Math.floor(valOf('d_' + grp + k));
-    vals[k] = v;
-    sum += v;
-  }
+  var vE = (key === 'E') ? val : Math.floor(valOf('d_' + grp + 'E'));
+  var vW = (key === 'W') ? val : Math.floor(valOf('d_' + grp + 'W'));
+  var vF = (key === 'F') ? val : Math.floor(valOf('d_' + grp + 'F'));
+  var vA = (key === 'A') ? val : Math.floor(valOf('d_' + grp + 'A'));
+  var sum = vE + vW + vF + vA;
 
   if (sum > 10) {
     var excess = sum - 10;
-    var order = [opp[key]];
-    for (var j = 0; j < keys.length; j++) {
-      var k2 = keys.at(j);
-      if (k2 !== key && k2 !== opp[key]) order.push(k2);
+    var k1 = '', k2 = '', k3 = '';
+    if (key === 'E') { k1 = 'F'; k2 = 'W'; k3 = 'A'; }
+    else if (key === 'F') { k1 = 'E'; k2 = 'W'; k3 = 'A'; }
+    else if (key === 'W') { k1 = 'A'; k2 = 'E'; k3 = 'F'; }
+    else { k1 = 'W'; k2 = 'E'; k3 = 'F'; }
+
+    var map = { E: vE, W: vW, F: vF, A: vA };
+    if (excess > 0 && map[k1] > 0) {
+      var t1 = Math.min(map[k1], excess);
+      map[k1] -= t1; excess -= t1;
+      document.getElementById('d_' + grp + k1).value = map[k1];
     }
-    for (var m = 0; m < order.length; m++) {
-      if (excess <= 0) break;
-      var k3 = order.at(m);
-      var take = Math.min(vals[k3], excess);
-      vals[k3] -= take;
-      excess -= take;
-      document.getElementById('d_' + grp + k3).value = vals[k3];
+    if (excess > 0 && map[k2] > 0) {
+      var t2 = Math.min(map[k2], excess);
+      map[k2] -= t2; excess -= t2;
+      document.getElementById('d_' + grp + k2).value = map[k2];
+    }
+    if (excess > 0 && map[k3] > 0) {
+      var t3 = Math.min(map[k3], excess);
+      map[k3] -= t3; excess -= t3;
+      document.getElementById('d_' + grp + k3).value = map[k3];
     }
   }
   calcDmg();
@@ -609,11 +617,12 @@ function calcDmg() {
     document.getElementById('d_baseDmg').innerText = '0';
     document.getElementById('d_normDmg').innerText = '0 ~ 0';
     document.getElementById('d_critDmg').innerText = '0 ~ 0';
-    var emptyRows = [['25%', 'MISS', false], ['25%', '10%', false], ['20%', '20%', false], ['15%', '30%', false], ['10%', '40%', false], ['5%', '50%', true]];
-    for (var i = 0; i < emptyRows.length; i++) {
-      var r = emptyRows.at(i);
-      tbody.innerHTML += '<tr><td>' + r.at(0) + '</td><td>' + r.at(1) + '</td><td' + (r.at(2) ? ' class="warn"' : '') + '>0</td></tr>';
-    }
+    tbody.innerHTML += '<tr><td>25%</td><td>MISS</td><td>0</td></tr>';
+    tbody.innerHTML += '<tr><td>25%</td><td>10%</td><td>0</td></tr>';
+    tbody.innerHTML += '<tr><td>20%</td><td>20%</td><td>0</td></tr>';
+    tbody.innerHTML += '<tr><td>15%</td><td>30%</td><td>0</td></tr>';
+    tbody.innerHTML += '<tr><td>10%</td><td>40%</td><td>0</td></tr>';
+    tbody.innerHTML += '<tr><td>5%</td><td>50%</td><td class="warn">0</td></tr>';
     return;
   }
 
@@ -645,14 +654,14 @@ function calcDmg() {
 
 var numInputs = document.querySelectorAll('input[type="number"]');
 for (var idx = 0; idx < numInputs.length; idx++) {
-  numInputs.at(idx).addEventListener('focus', function() {
+  numInputs.item(idx).addEventListener('focus', function() {
     if (this.value === '0') {
       this.value = '';
     } else {
       this.select();
     }
   });
-  numInputs.at(idx).addEventListener('blur', function() {
+  numInputs.item(idx).addEventListener('blur', function() {
     if (this.value.trim() === '') {
       this.value = '0';
       this.dispatchEvent(new Event('input'));
